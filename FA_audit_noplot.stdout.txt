@@ -1,0 +1,22 @@
+matplotlib.container stub used: True
+=== 1  the deck's slide one (truncated bars, no error bars) ===
+FLAG: bars start at 75, not zero
+FLAG: no error bars anywhere
+=== 2  flipped y axis, error bars present ===
+FLAG: y axis runs upside down
+=== 3  honest chart (bars, error bars, zero baseline) ===
+flags: none (clean)
+=== the three machine-spottable lies, all exercised ===
+lie 1: bars start at 75, not zero
+lie 2: no error bars anywhere
+lie 3: y axis runs upside down
+=== the nine questions a machine cannot ask ===
+1. Where does the y axis start, and is it a bar chart?
+2. Why does the time window start in that year?
+3. Mean or median, and how lopsided is the data?
+4. Percent or percentage points, and from what base?
+5. Who was left out of the sample before counting?
+6. Would splitting the groups flip the result?
+7. Was anything assigned at random, or just observed?
+8. Where are the error bars or the range?
+9. How many things were tested before this one?

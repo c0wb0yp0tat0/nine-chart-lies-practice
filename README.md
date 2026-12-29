@@ -66,3 +66,30 @@ python 01_truncated_axis.py
 ## License
 
 MIT
+
+
+## Extensions added by the FORK-APPLICATION leg (2026-12-29) — clearly marked, NOT the original article code
+
+`FA_audit_noplot.py` is an **addition** by a downstream reader on this fork
+(`c0wb0yp0tat0/nine-chart-lies-practice`). Run: `python FA_audit_noplot.py`.
+It imports this repo's own `audit_axes()` and `QUESTIONS` from `audit.py` — no
+arithmetic or doctrine reimplemented — and runs all three auditor arms on
+duck-typed axes with no chart rendering. `FA_audit_noplot.stdout.txt` is the
+verbatim stdout of `python3 FA_audit_noplot.py` on the verifying seat.
+
+Why it exists (the disclosed `audit.py` PIL quirk + a three-flag gap):
+- On a seat whose inherited `PYTHONPATH` points at a Python 3.14 venv whose
+  PIL lacks the `_imaging` extension, `python audit.py` exits 1 with
+  `ImportError: cannot import name '_imaging' from 'PIL'`. With a clean
+  `PYTHONPATH` the original `audit.py` runs and prints **two** flags, but its
+  demo never exercises the "y axis runs upside down" flag advertised in the
+  table above. So the table's claim was OVERCOMMITTED against runnable reality.
+- The additive script installs a harmless `matplotlib.container` stub ONLY when
+  the real import is broken, and prints all three flags (truncated bars, flipped
+  axis, missing error bars) plus the nine questions, in BOTH environments.
+  `matplotlib.container stub used:` labels which arm ran; all other lines are
+  byte-identical between the two environments.
+
+The original MIT notice (Copyright (c) 2026 Kamrun Nahar) is kept verbatim and
+applies to this addition too. `audit.py` and every other original file are
+unchanged; the upstream `iknahar/nine-chart-lies-practice` repo was not touched.
